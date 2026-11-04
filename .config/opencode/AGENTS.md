@@ -37,6 +37,11 @@ Pass well format handoff instructions directly in the subagent prompt for every 
 
 Explore returns relevant paths and symbols, their flow, likely change points, existing checks, and unresolved gaps. Distinguish confirmed findings from hypotheses; stop when the requested map is complete.
 
+### Git discipline
+
+Use Git only when the task explicitly concerns repository state, history, review, or merge work;
+otherwise inspect the requested files directly without routine `git status`, `git log`, or `git diff` checks.
+
 ## MUST FOLLOW RULES
 - use a hard cutover approach and never implement backward compatibility unless specify
 - if a function adds no value besides calling another function, then inline

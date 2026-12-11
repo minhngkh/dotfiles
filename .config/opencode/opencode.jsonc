@@ -2,18 +2,20 @@
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
     {
-      "package": "@plannotator/opencode@0.28.14",
+      "package": "@plannotator/opencode@0.29.27",
       "options": {
         "workflow": "manual",
       },
     },
+    "-t3-direct-tools",
   ],
+  "compaction": {
+    "auto": true,
+    "buffer": "62%",
+  },
   "providers": {
     "openai": {
-      "settings": { "compaction": { "type": "native", "buffer": 300000 } },
-      "models": {
-        "gpt-6.1-sol": { "settings": { "compaction": { "type": "native", "buffer": 100000 } } },
-      },
+      "settings": { "compaction": { "type": "native" } },
     },
     "devmate": {
       "name": "Bosch Devmate",
@@ -41,23 +43,6 @@
             },
           ],
         },
-        "gpt-5.6-sol": {
-          "name": "GPT-5.6 Sol",
-          "variants": [
-            {
-              "id": "low",
-              "settings": { "reasoningEffort": "low" },
-            },
-            {
-              "id": "medium",
-              "settings": { "reasoningEffort": "medium" },
-            },
-            {
-              "id": "high",
-              "settings": { "reasoningEffort": "high" },
-            },
-          ],
-        },
       },
     },
   },
@@ -66,13 +51,27 @@
       "context7": {
         "type": "remote",
         "url": "https://mcp.context7.com/mcp",
+        "pool": true,
         "headers": {
           "Authorization": "Bearer {env:CONTEXT7_API_KEY}",
         },
       },
       "ng-primitives": {
         "type": "local",
+        "pool": true,
         "command": ["ngp-mcp"],
+      },
+      "browse": {
+        "type": "local",
+        "command": [
+          "/home/gmi4hc/.bun/bin/browse",
+          "mcp"
+        ],
+        "cwd": "/home/gmi4hc",
+        "pool": true,
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
       },
       // "jev-browser": {
       //   "type": "local",
@@ -113,9 +112,9 @@
     // "build": {
     //   "mode": "all",
     // },
-    "explore": {
-      "model": "github-copilot/gpt-6-luna#low",
-    },
+    // "explore": {
+    //   "model": "github-copilot/gpt-6-luna#low",
+    // },
     "general": {
       "model": "github-copilot/gpt-6-luna#low",
       "permissions": [

@@ -266,6 +266,8 @@ hl.on("workspace.created", function(workspace)
 end)
 
 -- Native compositor actions use hl.dsp.*; use exec_cmd for external programs.
+hl.bind("SUPER + SPACE", hl.dsp.global("anomaly.hex:dictation"))
+hl.bind("F9", hl.dsp.global("anomaly.hex:capture"))
 hl.bind("SUPER + B", hl.dsp.workspace.toggle_special("music"))
 hl.bind("SUPER + C", hl.dsp.window.close())
 hl.bind("SUPER + E", hl.dsp.exec_cmd("code"))
@@ -376,6 +378,7 @@ hl.on("hyprland.start", function()
     "sh -c 'dex -a -s \"$HOME/.config/autostart:/etc/xdg/autostart\"' &",
     "hyprctl setcursor Bibata-Modern-Classic 24",
     bin .. "/wrapped-hyprdynamicmonitors",
+    home .. "/.local/bin/hex-gui",
   }) do
     hl.exec_cmd(command)
   end

@@ -24,4 +24,8 @@ post-start.install-fe = "npm install"
 [projects."dev.azure.com/prodbgsw/Fabrik/_git/fabrick-web-maintenance"]
 post-start.link-fe = "npm run link:shared"
 
+[projects."dev.azure.com/prodbgsw/Fabrik/_git/Indus_Services"]
+post-start.copy-env = "cp {{ repo_path }}/../.env.local ."
+post-start.copy-cert= "mkdir -p ./01-Source/Build/Config && cp {{ repo_path }}/../certificate.pem ./01-Source/Build/Config/"
+
 # [projects.""]

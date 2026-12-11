@@ -15,7 +15,7 @@
     "paste": "compact"
   },
   "session": {
-    "sidebar": "hide",
+    "sidebar": "auto",
     "scrollbar": true,
     "thinking": "hide",
     "new_location": "launch",

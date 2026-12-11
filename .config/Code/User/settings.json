@@ -14,11 +14,14 @@
     "https://developer.microsoft.com/json-schemas/": true,
     "https://json-schema.org/": true,
     "https://json.schemastore.org/": true,
+    "https://models.dev": true,
+    "https://opencode.ai": true,
     "https://raw.githubusercontent.com/devcontainers/spec/": true,
     "https://raw.githubusercontent.com/microsoft/vscode/": true,
     "https://schemastore.azurewebsites.net/": true,
+    "https://spec.openapis.org/": true,
     "https://unpkg.com": true,
-    "https://www.schemastore.org/": true,
+    "https://www.schemastore.org/": true
   },
 
   // "workbench.colorCustomizations": {
@@ -99,6 +102,7 @@
   "cSpell.userWords": [
     "acousticness",
     "amqb",
+    "antiforgery",
     "appsettings",
     "Aylur",
     "binde",
@@ -118,6 +122,7 @@
     "Dtos",
     "Encrypter",
     "esbenp",
+    "fabrik",
     "fcitx",
     "fuzzel",
     "genai",
@@ -180,7 +185,7 @@
     "XAUTHORITY",
     "xcursor",
     "xrgb",
-    "xwininfo",
+    "xwininfo"
   ],
   "color-highlight.markerType": "dot-before",
   "[python]": {

@@ -7,6 +7,7 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "disable_ai": true,
   "show_edit_predictions": true,
   "lsp_results_location": "multi_buffer",
   "diff_view_style": "split",
@@ -16,6 +17,7 @@
     "group_by": "staging"
   },
   "git": {
+    "date_format": "locale",
     "hunk_style": "staged_hollow",
     "inline_blame": {
       "location": "status_bar"
@@ -102,22 +104,22 @@
     "border": "#f1f1f1f1"
   },
   "lsp": {
-    "angular": {
-      "initialization_options": {
-        "angular_language_server_path": "/home/gmi4hc/.bun/install/global/node_modules/@angular/language-server"
-      }
-    },
+    // "angular": {
+    //   "initialization_options": {
+    //     "angular_language_server_path": "/home/gmi4hc/.bun/install/global/node_modules/@angular/language-server"
+    //   }
+    // },
     "roslyn": {
       "settings": {
         "csharp|code_lens": {
           "dotnet_enable_references_code_lens": true,
           "dotnet_enable_tests_code_lens": true
         }
-      },
-      "binary": {
-        "path": "/home/gmi4hc/.dotnet/tools/roslyn-language-server",
-        "arguments": ["--stdio", "--autoLoadProjects"]
       }
+      // "binary": {
+      //   "path": "/home/gmi4hc/.dotnet/tools/roslyn-language-server",
+      //   "arguments": ["--stdio", "--autoLoadProjects"]
+      // }
     }
   },
   "languages": {
@@ -165,11 +167,27 @@
     },
     "TypeScript": {
       "prettier": { "allowed": false },
-      "formatter": [{ "language_server": { "name": "oxfmt" } }]
+      "formatter": [{ "language_server": { "name": "oxfmt" } }],
+      "language_servers": [
+        "typescript-ls",
+        "vtsls",
+        "!typescript-language-server",
+        "!eslint",
+        "!tailwindcss-language-server",
+        "..."
+      ]
     },
     "YAML": {
       "prettier": { "allowed": false },
       "formatter": [{ "language_server": { "name": "oxfmt" } }]
+    }
+  },
+  "context_servers": {
+    "browse": {
+      "command": "/home/gmi4hc/.bun/bin/browse",
+      "args": [
+        "mcp"
+      ]
     }
   }
 }

@@ -1,0 +1,9 @@
+[projects."dev.azure.com/prodbgsw/SAT/_git/SAT"]
+approved-commands = [
+    "cd ./src/frontend && npm install",
+]
+
+[projects."prodbgsw@dev.azure.com/prodbgsw/SAT/_git/SAT"]
+approved-commands = [
+    "cd ./src/frontend && npm install",
+]

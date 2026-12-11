@@ -43,6 +43,7 @@ function serverConfig(token: string | undefined) {
   return {
     type: "remote" as const,
     url: SERVER_URL,
+    pool: true,
     oauth: false as const,
     disabled: !token,
     headers: token ? { Authorization: `Bearer ${token}` } : {},
